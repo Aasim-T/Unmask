@@ -1,0 +1,252 @@
+{
+  "version": "0.2-proposed",
+  "basedOn": "Unmask PRD 0.1 section 04",
+  "purpose": "Optional classroom practice and layout observations. Do not use to infer ability or rank layouts.",
+  "question": "Which group has more dots?",
+  "practice": {
+    "a": 1,
+    "b": 3,
+    "scored": false
+  },
+  "followUp": {
+    "a": 3,
+    "b": 6,
+    "scored": false
+  },
+  "items": [
+    {
+      "id": "01",
+      "a": 4,
+      "b": 6,
+      "pair": "I",
+      "layout": "Usual"
+    },
+    {
+      "id": "02",
+      "a": 7,
+      "b": 4,
+      "pair": "II",
+      "layout": "More space"
+    },
+    {
+      "id": "03",
+      "a": 3,
+      "b": 5,
+      "pair": "III",
+      "layout": "More space"
+    },
+    {
+      "id": "04",
+      "a": 8,
+      "b": 5,
+      "pair": "IV",
+      "layout": "Usual"
+    },
+    {
+      "id": "05",
+      "a": 4,
+      "b": 7,
+      "pair": "II",
+      "layout": "Usual"
+    },
+    {
+      "id": "06",
+      "a": 6,
+      "b": 4,
+      "pair": "I",
+      "layout": "More space"
+    },
+    {
+      "id": "07",
+      "a": 5,
+      "b": 8,
+      "pair": "IV",
+      "layout": "More space"
+    },
+    {
+      "id": "08",
+      "a": 5,
+      "b": 3,
+      "pair": "III",
+      "layout": "Usual"
+    }
+  ],
+  "demoOrder": [
+    "01",
+    "02",
+    "04",
+    "03",
+    "06",
+    "05",
+    "07",
+    "08"
+  ],
+  "allowedOrders": [
+    [
+      "01",
+      "02",
+      "03",
+      "04",
+      "06",
+      "05",
+      "08",
+      "07"
+    ],
+    [
+      "01",
+      "02",
+      "04",
+      "03",
+      "06",
+      "05",
+      "07",
+      "08"
+    ],
+    [
+      "01",
+      "02",
+      "07",
+      "08",
+      "06",
+      "05",
+      "04",
+      "03"
+    ],
+    [
+      "01",
+      "02",
+      "08",
+      "07",
+      "06",
+      "05",
+      "03",
+      "04"
+    ],
+    [
+      "04",
+      "03",
+      "01",
+      "02",
+      "07",
+      "08",
+      "06",
+      "05"
+    ],
+    [
+      "04",
+      "03",
+      "02",
+      "01",
+      "07",
+      "08",
+      "05",
+      "06"
+    ],
+    [
+      "04",
+      "03",
+      "05",
+      "06",
+      "07",
+      "08",
+      "02",
+      "01"
+    ],
+    [
+      "04",
+      "03",
+      "06",
+      "05",
+      "07",
+      "08",
+      "01",
+      "02"
+    ],
+    [
+      "05",
+      "06",
+      "03",
+      "04",
+      "02",
+      "01",
+      "08",
+      "07"
+    ],
+    [
+      "05",
+      "06",
+      "04",
+      "03",
+      "02",
+      "01",
+      "07",
+      "08"
+    ],
+    [
+      "05",
+      "06",
+      "07",
+      "08",
+      "02",
+      "01",
+      "04",
+      "03"
+    ],
+    [
+      "05",
+      "06",
+      "08",
+      "07",
+      "02",
+      "01",
+      "03",
+      "04"
+    ],
+    [
+      "08",
+      "07",
+      "01",
+      "02",
+      "03",
+      "04",
+      "06",
+      "05"
+    ],
+    [
+      "08",
+      "07",
+      "02",
+      "01",
+      "03",
+      "04",
+      "05",
+      "06"
+    ],
+    [
+      "08",
+      "07",
+      "05",
+      "06",
+      "03",
+      "04",
+      "02",
+      "01"
+    ],
+    [
+      "08",
+      "07",
+      "06",
+      "05",
+      "03",
+      "04",
+      "01",
+      "02"
+    ]
+  ],
+  "instructions": [
+    "For the demo use demoOrder. Otherwise draw one allowed order, then optionally swap the two offered layouts for the entire sequence before starting. Do not reshuffle mid-session.",
+    "Answer A if a > b, otherwise B. Reject ties. Keep layout and correctness independent. Do not include this key in accessible labels.",
+    "Use the learner's preferred controls throughout. Any change remains allowed. Keep view changes, skipped or assisted items in the activity record but exclude their pairs from comparison.",
+    "Report counts separately only for four eligible pairs. Never override learner choice."
+  ]
+}
