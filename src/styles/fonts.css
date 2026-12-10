@@ -1,0 +1,12 @@
+@font-face {
+  font-family: 'DM Sans';
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/DMSans_400Regular.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/DMSans_700Bold.ttf') format('truetype');
+}
