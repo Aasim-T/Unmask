@@ -1,0 +1,224 @@
+.writingTools {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+.garden .writingTools .inkEntry {
+  margin: 0;
+  display: inline-flex;
+}
+.calm .writingTools {
+  justify-content: center;
+}
+@media (max-width: 1100px) {
+  .garden .writingTools .inkEntry {
+    font-size: 1rem;
+    padding: 9px 12px;
+    gap: 6px;
+  }
+}
+@media (max-width: 690px) {
+  .writingTools {
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .garden .writingTools .inkEntry {
+    font-size: 0.95rem;
+    padding-inline: 10px;
+  }
+}
+.garden .typePlay {
+  width: min(94%, 820px);
+  padding: clamp(16px, 3vw, 32px);
+  margin: clamp(14px, 3vh, 30px) auto;
+  color: var(--deep);
+}
+.typePlay h1 {
+  font: 600 clamp(1.9rem, 4vw, 2.8rem)/1.15 var(--title);
+  margin: 10px 0 18px;
+}
+.copyTop,
+.copyTop span,
+.copyBank,
+.copyOptions,
+.copyActions,
+.copyResult strong,
+.copyPrompt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.copyTop {
+  justify-content: space-between;
+  font:
+    900 1.05rem/1.3 Nunito,
+    sans-serif;
+  color: var(--green);
+}
+.copyTop span {
+  gap: 7px;
+}
+.copyPrompt {
+  background: linear-gradient(120deg, var(--tile), color-mix(in srgb, var(--sky) 55%, var(--tile)));
+  border-radius: 22px;
+  min-height: 94px;
+  padding: 12px 22px;
+  flex-wrap: nowrap;
+}
+.copyPrompt img {
+  width: clamp(56px, 7vw, 82px);
+  height: auto;
+  flex-shrink: 0;
+}
+.copyText {
+  font:
+    700 clamp(1.32rem, 3vw, 1.65rem)/1.48 Nunito,
+    sans-serif;
+  overflow-wrap: anywhere;
+  color: var(--deep);
+  word-spacing: 0.07em;
+}
+.typePlay .copyPrompt p {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 900;
+  line-height: 1.36;
+  margin: 0;
+  color: var(--deep);
+  text-align: left;
+}
+.spaced .copyText {
+  letter-spacing: 0.08em;
+  word-spacing: 0.32em;
+  line-height: 1.65;
+}
+.copyOptions {
+  margin: 20px auto 14px;
+}
+.copyOptions button,
+.copyBank button {
+  min-height: 48px;
+}
+.copyWork {
+  text-align: left;
+}
+.copyWork label,
+.copyWork strong {
+  display: block;
+  font:
+    900 1.1rem/1.4 Nunito,
+    sans-serif;
+  color: var(--deep);
+  margin-bottom: 6px;
+}
+.copyAnswer {
+  display: block;
+  padding: 12px 17px;
+  border: 2px solid var(--edgeg);
+  background: var(--base);
+  border-radius: 18px;
+  width: 100%;
+  min-height: 70px;
+  resize: vertical;
+  box-sizing: border-box;
+}
+.copyAnswer::placeholder {
+  color: var(--mid);
+  opacity: 0.84;
+  font-size: 1.13rem;
+}
+.copyAnswer:focus,
+.copyResult:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.typePlay .copyNote,
+.copyWork p {
+  font:
+    700 1rem/1.45 Nunito,
+    sans-serif;
+  max-width: 100%;
+  margin: 10px 0 0;
+}
+.copyBank {
+  margin-top: 14px;
+}
+.copyBank button:not(:disabled) {
+  border-color: var(--edgeg);
+}
+.copyResult {
+  padding: 14px 12px;
+  background: var(--tile);
+  border-radius: 20px;
+  margin-top: 16px;
+  overflow-wrap: anywhere;
+}
+.copyResult strong {
+  font: 600 1.65rem/1.33 var(--title);
+  color: var(--green);
+}
+.copyResult b {
+  display: block;
+  font-weight: 900;
+  margin-top: 2px;
+}
+.copyActions {
+  margin-top: 20px;
+}
+.typePlay .copyNote {
+  margin-top: 18px;
+}
+.calm .copyPrompt {
+  background: var(--tile);
+}
+@media (max-width: 590px) {
+  .copyTop {
+    font-size: 0.95rem;
+    gap: 6px;
+  }
+  .copyPrompt {
+    min-height: 76px;
+    padding: 12px;
+    gap: 5px;
+  }
+  .copyPrompt img {
+    width: 48px;
+  }
+  .copyOptions,
+  .copyBank,
+  .copyActions {
+    gap: 8px;
+  }
+  .garden .typePlay button {
+    font-size: 1rem;
+    padding: 10px 12px;
+    gap: 6px;
+  }
+  .copyOptions button svg {
+    display: none;
+  }
+  .copyAnswer {
+    padding: 9px 12px;
+  }
+}
+@media (max-width: 380px) {
+  .copyPrompt img,
+  .copyTop svg {
+    display: none;
+  }
+  .copyTop {
+    justify-content: center;
+  }
+  .copyTop span:last-child {
+    width: 100%;
+  }
+  .copyOptions {
+    gap: 6px;
+  }
+  .garden .copyOptions button {
+    padding: 9px 8px;
+  }
+}
