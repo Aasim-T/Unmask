@@ -1,0 +1,197 @@
+.garden .bloom-game {
+  width: min(94%, 980px);
+  padding: clamp(16px, 3vw, 36px);
+}
+.garden .bloom-game h1 {
+  font-size: clamp(2rem, 4vw, 2.9rem);
+}
+.bloom-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.32em 0.8em;
+  padding: 0.75em 0;
+  color: var(--mid);
+  font-size: 1.03rem;
+}
+.bloom-progress b {
+  background: var(--tile);
+  color: var(--green);
+  padding: 0.3em 0.8em;
+  border-radius: 2em;
+}
+.bloom-progress span:empty {
+  display: none;
+}
+.bloom-plot {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  padding: clamp(12px, 2.4vw, 30px) clamp(8px, 1vw, 18px) 14px;
+  background: linear-gradient(175deg, #c9f1f9, #fffbd2 66%, #b4e479 66.5%, #76bf69);
+  border-radius: 24px;
+}
+.bloom-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  filter: drop-shadow(1px 3px 2px #4420101f);
+}
+.bloom-layer canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.garden .bloom-game .bloom-bud {
+  display: grid;
+  grid-template-columns: 100%;
+  justify-items: center;
+  align-content: center;
+  gap: 0;
+  background: #fff7;
+  box-shadow: 0 3px 0 #26734530;
+  border: 2px solid #fff9;
+  padding: 0 0 8px;
+  border-radius: 22px;
+  min-width: 0;
+  min-height: 58px;
+  color: #143e33;
+}
+.garden .bloom-game .bloom-bud[aria-pressed='true'] {
+  background: #fffde7d9;
+  border-color: #408862;
+}
+.garden .bloom-game .bloom-bud.landed {
+  border-color: #144534;
+  box-shadow: inset 0 0 0 2px #144534;
+}
+.garden .bloom-game .bloom-bud:hover {
+  border-color: #144534;
+}
+.flower-stage {
+  display: block;
+  width: 100%;
+  height: clamp(109px, 16vw, 169px);
+  position: relative;
+}
+.flower-stage:before {
+  content: '';
+  position: absolute;
+  bottom: 4%;
+  width: 58%;
+  left: 21%;
+  height: 9%;
+  border-radius: 50%;
+  background: #15482222;
+}
+.bloom-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.08em;
+  font-family: var(--title);
+  font-size: 1.3rem;
+  background: #fffef2;
+  border-radius: 2em;
+  min-width: 2.5em;
+  padding: 0.16em 0.35em;
+}
+.garden .bloom-label svg {
+  width: 0.94em;
+  height: 0.94em;
+  stroke-width: 3;
+}
+.bloom-score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 1.15em;
+}
+.bloom-score span {
+  font: 600 1.3rem/1 var(--title);
+  display: grid;
+  place-items: center;
+  background: var(--tile);
+  width: 1.9em;
+  height: 1.9em;
+  border-radius: 50%;
+}
+.bloom-score span.playing {
+  outline: 3px solid var(--green);
+  outline-offset: 1px;
+}
+.garden .bloom-simple .bloom-plot {
+  background: none;
+}
+.garden .bloom-simple .bloom-bud {
+  background: var(--cream);
+  color: var(--deep);
+  border-color: var(--edgeg);
+  padding: 12px 0;
+}
+.garden .bloom-simple .bloom-bud[aria-pressed='true'] {
+  background: var(--tile);
+  border-color: var(--green);
+}
+.garden .bloom-simple .bloom-label {
+  background: none;
+}
+.garden .bloom-simple .bloom-bud.landed {
+  outline: 2px solid var(--green);
+  box-shadow: none;
+}
+@media (max-width: 760px) {
+  .bloom-plot {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-top: 18px;
+  }
+  .flower-stage {
+    height: clamp(89px, 23vw, 126px);
+  }
+  .garden .bloom-game .bloom-bud {
+    border-radius: 16px;
+  }
+  .bloom-score {
+    gap: 5px;
+  }
+  .bloom-score span {
+    font-size: 1.08rem;
+  }
+  .bloom-label {
+    font-size: 1.08rem;
+  }
+  .bloom-progress {
+    font-size: 1rem;
+  }
+}
+@media (max-width: 360px) {
+  .garden .bloom-game {
+    padding: 12px;
+  }
+  .bloom-plot {
+    gap: 6px;
+  }
+}
+@media (forced-colors: active) {
+  .bloom-layer,
+  .flower-stage {
+    display: none;
+  }
+  .garden .bloom-game .bloom-bud {
+    border: 2px solid ButtonText;
+    padding-block: 12px;
+  }
+}
+.garden .bloom-game .bloom-label {
+  min-width: min(2.5em, 100%);
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.garden .bloom-game .bloom-label svg {
+  flex-shrink: 1;
+}
