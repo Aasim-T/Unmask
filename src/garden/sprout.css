@@ -1,0 +1,62 @@
+.garden button.garden-sprout {
+  width: min(100%, 28rem);
+  margin: 0.6rem auto 0;
+  padding: 4px clamp(6px, 2vw, 23px);
+  gap: clamp(6px, 2vw, 22px);
+  display: flex;
+  flex-wrap: nowrap;
+  background:
+    radial-gradient(
+      ellipse at 23% 5%,
+      color-mix(in srgb, var(--cream), transparent 18%),
+      transparent 75%
+    ),
+    var(--tile);
+  border-color: var(--shade);
+  text-align: left;
+}
+.sprout-clay {
+  flex: none;
+  width: clamp(70px, 23vw, 108px);
+  position: relative;
+}
+.sprout-clay::after {
+  content: '';
+  width: 63%;
+  height: 9%;
+  bottom: 3%;
+  left: 18%;
+  position: absolute;
+  border-radius: 50%;
+  background: #14462e30;
+  filter: blur(2px);
+}
+.sprout-clay canvas {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  z-index: 1;
+}
+.sprout-label {
+  font: 600 clamp(1.13rem, 3vw, 1.55rem) / 1.18 var(--title);
+  min-width: 0;
+}
+.sprout-turn {
+  display: flex;
+  gap: 6px;
+  margin-top: 0.33rem;
+  align-items: center;
+  font:
+    900 1rem/1.24 Nunito,
+    sans-serif;
+  color: var(--green);
+}
+.garden button.garden-sprout:hover .sprout-turn {
+  text-decoration: underline;
+}
+@media (forced-colors: active) {
+  .sprout-clay {
+    display: none;
+  }
+}
