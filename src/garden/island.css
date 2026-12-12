@@ -1,0 +1,78 @@
+.garden .islandLab {
+  max-width: 850px;
+  width: 95%;
+  margin: 1.3rem auto;
+  padding: clamp(15px, 2.3vw, 30px);
+}
+.trip {
+  font-weight: 900;
+  color: var(--green);
+  margin-top: 8px;
+}
+.dragZone {
+  touch-action: pan-y;
+  cursor: grab;
+  position: relative;
+  isolation: isolate;
+  margin: 8px 0 0;
+  background: linear-gradient(var(--sky), var(--skyend));
+  border-radius: 26px;
+  user-select: none;
+}
+.dragZone:active {
+  cursor: grabbing;
+}
+.modelView {
+  max-width: 575px;
+  width: 100%;
+  margin: auto;
+  position: relative;
+  aspect-ratio: 1.36;
+}
+.modelLayer,
+.modelLayer canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 6px 4px #18442121);
+}
+.garden .birdTarget,
+.garden .birdTarget:hover,
+.garden .birdTarget[aria-pressed='true'] {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 10.5%;
+  padding: 0;
+  aspect-ratio: 1;
+  min-width: 48px;
+  min-height: 48px;
+  box-shadow: none;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+}
+.garden .birdTarget[aria-pressed='true'] svg {
+  color: white;
+  background: #167352;
+  border-radius: 50%;
+  padding: 3px;
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+.garden .birdTarget:hover {
+  outline: 3px dashed #fff;
+}
+.garden .birdTarget:focus-visible {
+  outline: 5px solid #6d2266;
+}
+@media (forced-colors: active) {
+  .garden .birdTarget:after {
+    content: 'Chick';
+    font-size: 0.87rem;
+  }
+}
+
+.garden .birdTarget[hidden] {
+  display: none;
+}
