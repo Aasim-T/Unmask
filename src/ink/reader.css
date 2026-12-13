@@ -1,0 +1,365 @@
+.garden button.inkEntry {
+  margin-top: 20px;
+  min-height: 48px;
+  border-color: var(--green);
+  border-radius: 28px;
+  padding: 9px 18px;
+  box-shadow: 0 3px 0 #113e3624;
+}
+.inkEntry svg {
+  color: var(--green);
+}
+.garden .inkPane {
+  width: min(94%, 830px);
+  margin: clamp(16px, 3vh, 40px) auto;
+  padding: clamp(18px, 3vw, 36px);
+}
+.inkPane h1 {
+  font-size: clamp(2rem, 4vw, 2.9rem);
+}
+.inkPane .kicker {
+  color: var(--green);
+}
+.inkWays {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 26px auto 22px;
+  max-width: 610px;
+}
+.garden .inkWays button {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 5px;
+  padding: 22px 8px 19px;
+  border-radius: 24px;
+  min-width: 0;
+}
+.garden .inkWays .snapChoice {
+  background: #d6effe;
+  border-color: #b4def6;
+  box-shadow: 0 5px 0 #8dbfdc;
+  color: #1b425e;
+}
+.garden .inkWays .penChoice {
+  background: #ffedbc;
+  border-color: #f9d790;
+  box-shadow: 0 5px 0 #e8b969;
+  color: #603815;
+}
+.garden .inkWays button:hover {
+  border-color: currentColor;
+}
+.garden .inkWays button svg {
+  background: #fff9;
+  height: 3.3em;
+  width: 3.3em;
+  padding: 0.65em;
+  border-radius: 1.18em;
+  margin-bottom: 4px;
+}
+.garden .inkWays button b {
+  font: 600 clamp(1.2rem, 2.4vw, 1.58rem) / 1.2 var(--title);
+}
+.inkWays button span {
+  font-size: 0.97rem;
+}
+.garden .inkTip,
+.inkNotice {
+  font-size: 1.03rem;
+  line-height: 1.45;
+}
+.inkNote {
+  width: min(100%, 610px);
+  background: var(--tile);
+  border-radius: 22px;
+  padding: 13px 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 20px auto 0;
+}
+.inkNote img {
+  width: 80px;
+}
+.inkNote .demoInk {
+  width: 194px;
+  max-width: 45%;
+  border-radius: 10px;
+  transform: rotate(-4deg);
+  box-shadow: 0 4px 2px #14244a16;
+}
+.inkNotice:not(:empty) {
+  border-radius: 18px;
+  padding: 12px;
+  background: var(--tile);
+  margin-top: 22px;
+  color: var(--deep);
+}
+.inkFine {
+  display: flex;
+  gap: 0.5em;
+  align-items: center;
+  justify-content: center;
+  color: var(--mid);
+  max-width: 50ch;
+  margin: 25px auto 0;
+  font-size: 0.93rem;
+}
+.inkFine svg {
+  width: 1.35em;
+  flex: none;
+}
+.inkSurface {
+  margin: 18px auto 0;
+  border: 2px solid var(--edgeg);
+  display: flex;
+  justify-content: center;
+  position: relative;
+  background: var(--tile);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.inkPaper {
+  max-width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.inkPaper canvas {
+  max-height: 34vh;
+  max-width: 100%;
+  height: auto;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+.inkSurface.withPen .inkPaper,
+.inkSurface.withPen canvas {
+  width: 100%;
+}
+.inkSurface.withPen canvas {
+  cursor: crosshair;
+  touch-action: none;
+  max-height: none;
+}
+.inkHint {
+  position: absolute;
+  color: #657287;
+  font: 600 1.6rem var(--title);
+  pointer-events: none;
+}
+.withPen:has(canvas:active) .inkHint {
+  display: none;
+}
+.inkCrop {
+  position: absolute;
+  pointer-events: none;
+  outline: 3px solid #116e56;
+  box-shadow: 0 0 0 100vmax #021927a1;
+}
+.inkPane .inkTools,
+.inkPane .inkStyles,
+.inkPane .inkAlternates {
+  margin-top: 14px;
+  gap: 9px;
+}
+.inkPane .inkStyles button,
+.inkPane .inkTools button,
+.inkPane .inkAlternates button {
+  padding: 9px 16px;
+  min-height: 46px;
+}
+.inkPane .inkStyles button[aria-pressed='true']:before {
+  content: '✓ ';
+  font-weight: 900;
+}
+.inkPane .inkStyles {
+  border-top: 1px solid var(--shade);
+  padding-top: 15px;
+}
+.cropTools {
+  max-width: 480px;
+  margin: 16px auto;
+}
+.cropTools label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+  text-transform: capitalize;
+  min-height: 46px;
+}
+.cropTools label span {
+  min-width: 4em;
+  text-align: left;
+}
+.cropTools label span:last-child {
+  min-width: 3em;
+  text-align: right;
+}
+.cropTools input {
+  min-width: 0;
+  flex: 1;
+  accent-color: var(--green);
+  height: 40px;
+}
+.inkEdit {
+  display: block;
+  text-align: left;
+  margin: 18px auto;
+  color: var(--deep);
+  font-weight: 900;
+}
+.inkEdit textarea,
+.inkOutput {
+  background: var(--base);
+  color: var(--deep);
+  border: 2px solid var(--edgeg);
+  border-radius: 16px;
+  line-height: 1.4;
+  display: block;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.inkEdit textarea {
+  font:
+    700 1.45rem/1.4 Nunito,
+    sans-serif;
+  resize: vertical;
+  margin-top: 7px;
+  padding: 10px 15px;
+  min-height: 72px;
+}
+.inkEdit textarea::placeholder {
+  color: var(--mid);
+  opacity: 1;
+  font-size: 1.15rem;
+}
+.inkOutput {
+  white-space: pre-wrap;
+  font:
+    900 clamp(2rem, 5.7vw, 4.4rem) / 1.33 Nunito,
+    sans-serif;
+  padding: clamp(17px, 3vw, 36px);
+  margin: 22px auto;
+  border: 0;
+  background: var(--tile);
+  user-select: text;
+}
+.inkPane :is(input, textarea):focus-visible {
+  outline: 4px solid var(--focus);
+  outline-offset: 4px;
+}
+.inkAlternates span,
+.inkPersonal {
+  font-weight: 900;
+}
+.garden button.inkRemember {
+  margin: 12px auto;
+  font-size: 1rem;
+}
+.inkPane .inkForget button {
+  font-size: 0.97rem;
+}
+.inkPane .inkPersonal {
+  background: var(--tile);
+  border-radius: 14px;
+  padding: 12px;
+}
+.calm .inkWays button:is(.snapChoice, .penChoice) {
+  background: var(--cream);
+  color: var(--deep);
+  box-shadow: none;
+  border: 2px solid var(--edgeg);
+}
+.calm .inkWays button svg {
+  background: none;
+}
+@media (max-width: 690px) {
+  .garden button.inkEntry {
+    margin: 14px auto 0;
+  }
+  .inkWays {
+    gap: 10px;
+    margin: 18px 0;
+  }
+  .inkWays button span {
+    font-size: 0.89rem;
+  }
+  .garden .inkWays button {
+    padding: 15px 6px;
+  }
+  .inkNote {
+    padding: 10px;
+  }
+  .inkNote img {
+    width: 61px;
+  }
+  .inkPane .rack {
+    gap: 8px;
+  }
+  .inkPane .rack button {
+    font-size: 1rem;
+    padding: 10px 13px;
+  }
+  .inkPane .inkStyles button {
+    padding: 8px;
+  }
+
+  .inkHint {
+    font-size: 1.2rem;
+  }
+}
+@media (max-width: 355px) {
+  .inkWays {
+    grid-template-columns: 1fr;
+  }
+  .garden .inkWays button {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .inkWays button span {
+    display: none;
+  }
+  .garden .inkWays button svg {
+    height: 2.3em;
+    width: 2.3em;
+    padding: 0.4em;
+    margin-bottom: 0;
+  }
+}
+
+.inkFix > button {
+  margin: 0 auto 15px;
+}
+.inkFix:has(button[aria-expanded='true']) {
+  padding: 12px;
+  background: var(--tile);
+  border-radius: 18px;
+}
+.inkPane .inkFix .rack {
+  gap: 9px;
+  margin-top: 12px;
+}
+.inkPane .inkFix .rack button {
+  padding: 8px 12px;
+  border-radius: 14px;
+  font-size: 1.2rem;
+  min-height: 48px;
+  min-width: 48px;
+}
+.inkPane .inkFix .rack button[aria-pressed='true'] {
+  background: var(--deep);
+  color: var(--cream);
+  border-color: var(--deep);
+}
+.inkPane .inkFix .rack:last-child {
+  padding-top: 12px;
+  border-top: 1px solid var(--edgeg);
+}
