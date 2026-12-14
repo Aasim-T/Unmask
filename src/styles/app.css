@@ -1,0 +1,127 @@
+.modeBar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+.modeBar button {
+  padding: 9px;
+  min-height: 48px;
+  font-size: 1rem;
+}
+.settings .modeHint {
+  font-size: 1rem;
+  margin: 10px 0 16px;
+}
+.settings {
+  padding: clamp(24px, 3vw, 40px);
+}
+fieldset {
+  margin-top: 18px;
+}
+.startActions {
+  margin-top: 22px;
+}
+#pace .sub {
+  margin-top: 8px;
+}
+[data-screen='setup'] main {
+  margin-top: 8px;
+}
+[data-screen='panel'] h2 {
+  font-size: 1.3rem;
+  margin-top: 24px;
+}
+footer {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+footer strong {
+  color: var(--brand);
+  margin-left: 6px;
+}
+.line:first-of-type {
+  margin-top: 12px;
+}
+[data-screen='review'] .sub + .line {
+  margin-top: 12px;
+}
+button.scan {
+  scroll-margin: 14px;
+}
+@media (max-width: 630px) {
+  .settings {
+    padding: 12px 16px 20px;
+  }
+  .modeBar {
+    gap: 8px;
+  }
+  .modeBar button {
+    gap: 4px;
+    padding: 8px 4px;
+    font-size: 0.94rem;
+  }
+  footer span {
+    max-width: 90%;
+  }
+}
+@media (max-width: 368px) {
+  .modeBar {
+    grid-template-columns: 1fr;
+  }
+  .modeBar button {
+    flex-direction: row;
+  }
+}
+@media (forced-colors: active) {
+  #quiet {
+    display: none;
+  }
+  .modeBar button[aria-pressed='true'] {
+    text-decoration: underline;
+  }
+}
+
+/* Large text may change line wrapping even when the viewport width stays fixed. */
+body {
+  overflow-wrap: anywhere;
+}
+.metrics {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+}
+.metrics > div,
+.line > div,
+.recommend > div,
+.intro > div {
+  min-width: 0;
+}
+.row button {
+  flex-basis: auto;
+  flex-wrap: wrap;
+}
+.row button,
+.options button {
+  scroll-margin: 14px;
+}
+#say:empty {
+  display: block !important;
+  margin: 0;
+}
+#say {
+  min-height: 0;
+}
+@media (max-width: 630px) {
+  .row button {
+    flex: 1 1 8rem;
+  }
+  .metrics {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
+  }
+  .intro > div {
+    max-width: 58%;
+  }
+  .quiet .intro > div {
+    max-width: 100%;
+    width: 100%;
+  }
+}
