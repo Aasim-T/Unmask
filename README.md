@@ -1,77 +1,168 @@
-# Unmask · Pip’s Garden
+# [![Unmask · Pip’s Garden, with Pip the rabbit and a basket of carrots](docs/assets/pips-garden.webp)](https://unmask-accesshack.aasim10201.chatgpt.site/)
 
-[Open Pip’s Garden](https://unmask-accesshack.aasim10201.chatgpt.site)
+<p align="center">
+  <strong><a href="https://unmask-accesshack.aasim10201.chatgpt.site/">Play Pip’s Garden</a></strong> ·
+  <a href="#share-six-carrots">Two-minute demo</a> ·
+  <a href="#run-locally">Run locally</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#verification">Tests</a>
+</p>
 
-A learner chooses how to work on a number question. They can change the view partway through, keep their draft and decide what to share with an educator. Use fictional responses for demonstrations.
+**Unmask** lets children practise maths and writing offline. A learner can swap carrots for dots halfway through a problem, keep every move and decide whether to show a teacher the result on the same device.
 
-## Typing practice
+## Share six carrots
 
-Choose **Typing practice** on the home screen. Copy one of nine sentences by typing or selecting word buttons. The buttons are the default when single-switch scanning is enabled. Check your words for one correction at a time. You can change the spacing, pause, retry or skip a sentence without a timer.
+[Open the garden](https://unmask-accesshack.aasim10201.chatgpt.site/) and choose **Share fairly**. Use the default starting amount of six.
 
-The percentage is the number of whole words matched in order divided by the longer of the two word counts, rounded to the nearest percent. For “Pip picks carrots.”, copying “Pip carrots” earns 2 of 3 (67%). The app ignores capitalisation, punctuation and extra whitespace. The two input modes keep separate drafts. Leaving the activity or changing sentences discards the drafts and score. These are never sent to the educator view or saved by the app.
+1. Alternate **Red** and **Blue** for four carrots, starting with **Red**. Give the last two to **Red** and select **Check**. The baskets hold four and two.
+2. Choose **Undo**, then **Quiet mode**. The five carrots already placed become dots. Give **Blue** the last dot and select **Check** again.
 
-This is a copying exercise. It has no clinical interpretation and cannot screen for or diagnose autism or other conditions.
+<p align="center">
+  <a href="docs/assets/share-carrots.webp"><img src="docs/assets/share-carrots.webp" width="392" alt="First check in Garden. Red has four carrots and Blue has two. The feedback suggests using Undo."></a>
+  <a href="docs/assets/equal-shares.webp"><img src="docs/assets/equal-shares.webp" width="392" alt="Second check in Quiet mode. Each basket has three dots and the feedback confirms equal shares."></a>
+</p>
 
-## Handwriting reader
+3. Choose **Finish** → **Review so far**. Pick **Quiet mode** for next time and select **Open review**. **My maths card** shows both checks, the change of view and the two rounds left unstarted.
 
-Choose **Handwriting reader** below Start playing. Try the sample or photograph one short line. A writer can also use a finger, mouse or pen. Use dark writing on plain light paper. Crop the photo to one horizontal line, rotate if needed and choose the matching character set. The reader handles up to 32 separated English letters or digits per pass. Use separate passes for text and numbers. Mixed letters normally returns lowercase. It does not preserve punctuation.
+<details>
+<summary><strong>See the maths card from this round</strong></summary>
 
-1. Choose **Read my writing**. Compare the suggestion with the original ink. The built-in example uses the same pixel recognition path as uploaded photos.
-2. Choose a word alternative, select **Change one character** to replace a single letter or digit, or edit the draft directly. The reader can make mistakes even on unmarked words.
-3. **Remember this example until I leave** is optional. Once confirmed, a small pattern of the ink and its text can suggest a possible reading of a similar shape in the same mode. Repeated personal marks can be useful even when letters join together. They must be confirmed again. Forget examples at any time. Up to 12 examples are kept in memory.
-4. **Confirm my words** shows the writer’s chosen message in large type. Add another line, copy the text, or read it aloud with an installed local English voice. **Clear & exit** clears the reader. Text you explicitly copy can remain in the device clipboard.
+![My maths card records the 4–2 and 3–3 splits, the order of the moves and the learner’s preference for Quiet mode.](docs/assets/maths-card.webp)
 
-The app does not upload the writing, keep a learner profile, or send messages to a teacher. Exiting the reader or reloading discards its state. A file selected from your device stays on that device. Use made-up text for a demonstration and respect the writer’s choice about showing it.
+Ask the learner which view they would like to use again. Choose **Play again with this choice** to try it. Use **Print card** only with their agreement.
 
-**Limits.** This feature is experimental. It can miss strokes, merge or split letters and misread words. Joined script, full pages, mixed scripts, lines at an angle, shadows and ruled paper are particularly challenging. Confirm the meaning with the writer. No accuracy claim is made for any disability or group of writers. Tests use synthetic examples. Evaluate with willing participants before using this as a classroom support.
+</details>
 
-## Try the 3D activities
+Before another learner starts, select **Clear session** → **Clear and go home**.
 
-- Choose **Explore in 3D** under the island. Swipe sideways or use the turn buttons. Find three chicks. **Find one** points the camera at a remaining chick. **List view** keeps the same progress. In Quiet mode, choose **Find the chicks** to start in the list.
-- Choose **Bee garden** or tap the flying bee. Try flowers 6, 2 and 4, then select **Play my tune**. Each flower can appear once. The bee follows your sequence while the numbers highlight in time. Switch to **Numbers only** for fewer visuals. Use **Undo** to change the last note.
-- Finish a counting or sharing round and turn the flowerpot. A sprout becomes a bud and then a daisy across three completed rounds. One ladybird appears for each completed round. Quiet mode skips the animation and the pot.
-- The moon button switches to the night garden. **Stop motion** keeps the same controls and makes rotations immediate.
+## Run locally
 
-## Try the change of view
+[![Node.js 24](https://img.shields.io/badge/Node.js-24-236D49?logo=nodedotjs&logoColor=white)](.github/workflows/verify.yml)
+[![React 19](https://img.shields.io/badge/React-19-126581?logo=react&logoColor=white)](package.json)
+[![TypeScript 5.9](https://img.shields.io/badge/TypeScript-5.9-225C9A?logo=typescript&logoColor=white)](tsconfig.json)
 
-1. Select **Share fairly**. Give four carrots to Red and two to Blue. Choose **Check**.
-2. Select **Undo**. Turn on **Quiet mode**. Each dot represents one carrot. Give the remaining one to Blue and check again.
-3. Choose **Finish**, then **Review so far**. Select a preferred view and open the review together. Look for both attempts, each labelled with the display used.
-4. Clear the session before handing the device to another learner.
+Use Node.js 24 with npm. From the directory containing [package.json](package.json), run these commands in PowerShell or Bash.
 
-**Count carrots** supports direct selection or adding and removing a single item at a time. **Hint** offers a guide. **Hear the goal** plays one tone per item with a synchronized visual count. **For teachers** sets the starting quantity. Both activities have three rounds. The maths card can be printed or the activity repeated with the learner’s choice.
+```sh
+npm ci
+npm run dev
+```
 
-**Compare groups** opens the original eight-question activity, including individual dot exploration and an optional spacing comparison. The comparison summary requires four complete eligible pairs. Shapes, area and repetition can affect responses. This activity cannot establish that one layout causes better performance.
+Open [http://127.0.0.1:5173/](http://127.0.0.1:5173/) or the address Vite prints. No account, API key, database or separate model download is required.
+
+**For a disconnected classroom**, run `npm run build` and open the generated `Unmask.html` directly in a browser. The file includes the app, illustrations, fonts and handwriting model. You can copy it to another device.
+
+**For a hosted copy**, serve the contents of `site/` at the root of a dedicated HTTPS origin. Wait for **Offline ready** before disconnecting. The development server shows **Online only**. Both build outputs are [ignored by Git](.gitignore).
+
+## Inside the garden
+
+<p align="center">
+  <a href="docs/assets/bee-garden.webp"><img src="docs/assets/bee-garden.webp" width="392" alt="A bee above six flowers. Flowers 6, 2 and 4 are selected for playback."></a>
+  <a href="docs/assets/compare-groups.webp"><img src="docs/assets/compare-groups.webp" width="392" alt="A four-dot group and a six-dot group. A is still selected after a spacing change but has not been sent."></a>
+</p>
+
+- **Count carrots** lets learners pick objects directly or use **One at a time**. **Hear the goal** pairs a tone with each number. In **For teachers**, choose the starting amount for three counting or sharing rounds.
+- **Bee garden** turns a sequence of flowers into music. Pick **6**, **2**, **4**, then **Play my tune**. **Numbers only** keeps the sequence.
+- **Explore in 3D** lets learners turn the island to find three chicks. **Find one** points towards a remaining chick. **List view** keeps the same progress.
+- **Compare groups** offers a fixed **Sample** or a varied **Classroom** order. Choose **Try both layouts** for unscored practice followed by eight questions in four pairs. Changing spacing keeps a draft selection. **Send answer** records it.
+
+The [comparison review](src/Review.tsx) shows totals for **Usual** and **More space** only when all four pairs qualify and access settings stay consistent. Skips, missing answers, help with the answer, changes of format and viewing one group at a time can exclude a pair. One session cannot tell you why a result changed.
+
+### Writing tools
+
+**Typing practice** offers nine sentences with a keyboard or word buttons. Copy `Pip picks carrots.` as `Pip carrots` and select **Check my words**. Two of three words match in order, so the result is **67%**. The [scorer](engine/typing.ts) divides the match count by the longer word count and ignores case, punctuation and extra spaces. The two input modes keep separate drafts until the sentence changes or the learner leaves.
+
+**Handwriting reader** accepts a drawing or a photograph. Select **Try an example** → **Read my writing** to see the suggested word `HELP`. The writer can correct a character, choose another word or edit the draft before selecting **Confirm my words**.
+
+<details>
+<summary><strong>See both writing tools and their limits</strong></summary>
+
+<p align="center">
+  <a href="docs/assets/typing.webp"><img src="docs/assets/typing.webp" width="392" alt="The typing exercise suggests adding “picks” before “carrots” for a 67% match."></a>
+  <a href="docs/assets/handwriting.webp"><img src="docs/assets/handwriting.webp" width="392" alt="The sample ink reads HELP. The writer can select a suggestion or edit the recognised text."></a>
+</p>
+
+- Crop a photo to one straight line of up to 32 separated English letters or digits. Use dark strokes on plain light paper. Read letters and numbers in separate passes. **Mixed letters** usually returns lowercase.
+- Joined letters, shadows and ruled paper can lead to errors. Punctuation is lost. The writer should check every suggestion, including unmarked words.
+- **Remember this example until I leave** keeps up to 12 confirmed examples in memory. **Forget examples** removes them. **Clear & exit** clears the reader.
+- The reader can speak a confirmed message if a local English voice is available. Recognition tests use synthetic examples. Classroom accuracy has not been established.
+
+</details>
 
 ## Access and privacy
 
-Use touch or Tab and Enter. For a switch mapped to Space, choose a scan interval in Settings, then press Space to start scanning and again to activate a control. Release between presses. Escape pauses a round. Stop motion also works independently of Quiet mode. Users who prefer less motion at OS level receive still pictures.
+Use touch or **Tab** and **Enter**. For a switch mapped to **Space**, choose a scan interval in **Settings**. Press **Space** to start scanning, release it and press again to select. **Escape** pauses a round. **Stop motion** and **More space** work independently of Quiet mode.
 
-The app uses no account, analytics, remote learner store or recordings. Answers stay in memory. Refreshing or leaving discards the session. The same-device review has no password. Printing creates a separate copy under the user's control. Hosting can expose ordinary HTTP access information. Public program files are cached on supporting browsers. Wait for Offline ready before disconnecting. For a fully local demo, open the release’s Unmask.html in a modern browser.
+The app holds responses in the current tab. Reloading clears the session. The app processes photos locally and keeps writing out of teacher reviews. The review has no password, so let the learner decide whether to open it. Printed cards and clipboard copies can outlast the session. Hosting providers may log ordinary web requests.
 
-## Build and test
+Unmask supports practice and conversation. It cannot diagnose a condition or measure a child’s development.
 
-Use Node 24 in this folder.
+## Architecture
 
-~~~sh
-npm ci
-npm test
-npm run build
+The [React entry point](src/main.tsx) switches between the garden and the comparison activity. Both run in the browser. Counting and sharing produce a maths card, while dot comparisons have a separate review. Writing feedback goes directly to the writer.
+
+```mermaid
+flowchart TD
+    App("React · main.tsx") --> Garden("Garden.tsx")
+    App --> Store("Comparison · store.ts")
+    Garden --> Maths("Count and share<br/>harvest.ts")
+    Garden --> Writing("Typing and handwriting<br/>typing.ts · recognize.js")
+    Store --> Session("Question pairs<br/>session.ts")
+    Maths --> Card(["My maths card"])
+    Writing --> Feedback(["Writer feedback"])
+    Session --> Review(["Comparison review"])
+    classDef entry fill:#145745,stroke:#145745,color:#ffffff
+    classDef ui fill:#dcf5f9,stroke:#348699,color:#123c45
+    classDef logic fill:#fff1ce,stroke:#bc8123,color:#543809
+    classDef outcome fill:#ddf6e6,stroke:#39916e,color:#103e31
+    class App entry
+    class Garden,Store ui
+    class Maths,Writing,Session logic
+    class Card,Feedback,Review outcome
+```
+
+- **Moves and views.** [Garden](src/garden/Garden.tsx) keeps the learner’s moves separate from display preferences. [Harvest](engine/harvest.ts) checks the quantities. Switching the view redraws the same turn.
+- **Rendering.** [World](src/garden/World.tsx) places Three.js objects over HTML controls. A [software renderer](src/garden/software.ts) draws the scene when WebGL2 is unavailable. [Island](src/garden/Island.tsx) maps visible chicks to buttons.
+- **Comparison.** The [store](src/store.ts) connects the UI to the [session engine](engine/session.ts), which tracks drafts, submissions and changes of format against the [question deck](data/deck.json).
+- **Recognition.** [pen.mjs](scripts/pen.mjs) assembles the bundled model before development, tests and builds. The [reader](src/ink/recognize.js) separates ink into characters, ranks predictions and suggests words locally. Remembering examples matches shapes without retraining the model.
+- **Offline delivery.** [offline.mjs](scripts/offline.mjs) builds the portable file and generates a [service worker](scripts/worker.js). The worker caches only the listed public app files.
+
+## Verification
+
+After `npm ci`, install Chromium once and run the complete suite. Keep port `4173` free for the test server.
+
+```sh
 npx playwright install chromium
 npm run check
-~~~
+```
 
-The browser suite needs port 4173 free. npm run build regenerates site/ and Unmask.html. Deploy the contents of site/ to the root of an HTTPS origin. dist/ contains test output. The file allowlist, cache hash and local gzip size are checked by scripts/verify-site.mjs. The portable version embeds the code and images in one file, so Vite may report a large chunk.
+On a fresh Ubuntu 24.04 runner, use `npx playwright install --with-deps chromium` as in [Verify Unmask](.github/workflows/verify.yml).
 
-## Implementation
+| Command | What it checks |
+| --- | --- |
+| `npm test` | [Unit tests](test/) for sessions, scoring, switch input, typed words and handwriting |
+| `npm run build` | TypeScript, Vite, [offline file list, cache version and size budget](scripts/verify-site.mjs) |
+| `npm run browser` | [Chromium journeys](tests/browser.mjs), offline reload, learner storage and axe-core checks |
+| `npm run audit` | [Garden activities](tests/garden.mjs), [visual cues](tests/visual-cues.mjs), [keyboard and touch](tests/access.mjs) and [narrow screens](tests/reflow.mjs) |
 
-- React and TypeScript control the activity flows. engine/harvest.ts contains the count and share rules. engine/session.ts contains comparison logic.
-- src/garden/World.tsx creates individual Three.js meshes, moves them between accessible DOM targets and renders the animated bees. WebGL2 is preferred. On devices without it, software.ts rasterizes the same geometry using the Three.js transforms and an orthographic camera. Quiet mode removes this rendering.
-- src/garden/Island.tsx builds a live Three.js scene from the geometry descriptions in map.json. A raycaster checks whether the chicks are visible. Each visible chick has a corresponding HTML button that follows its projected position.
-- src/garden/Bloom.tsx animates the bee, petals and wings, and plays the sequence on request. Sprout.tsx renders the turnable flowerpot using the same software renderer.
-- The home artwork and activity illustrations are original Blender renders. Their model source is art/garden.py. To regenerate an image, use blender -b -P art/garden.py -- island 1480 and convert /tmp/island.png to WebP. Other render names are pick, basket, compare, bloom and pip. The map export uses blender -b -P art/garden.py -- map 1. Prebuilt artwork ships with this project.
-- src/ink/recognize.js finds ink with local contrast, groups connected marks, and ranks character guesses with a small English word list. Character models, the frequency list and pure JavaScript inference routines come from [millirec 0.2.0](https://github.com/triplelog/millirec) under the MIT license. The package describes its character training data as EMNIST. scripts/pen.mjs assembles the inference functions and weights into src/ink/net.js when running dev, test or build. There is no remote inference service. Personal suggestions use a bounded alignment between columns of normalized 48 × 16 ink patterns. This does not retrain the models.
-- test/ink.test.mjs checks recognition, blank input, line separation, character alternatives and opt-in example matching. Screen width and browser checks are separate from recognition accuracy.
-- Web Audio synthesizes tones locally. Fonts and icons are bundled. License notices accompany the built HTML.
+Build first if running the browser or audit commands separately. Physical switches, screen-reader speech, print output and classroom use still need hands-on testing.
 
-The software renderer was exercised in the preview. WebGL2 hardware, physical assistive devices, screen-reader speech, print output and classroom outcomes need hands-on checks. This is a practice tool. It makes no diagnostic or clinical claims.
+## Artwork and credits
+
+[Blender source](art/garden.py) accompanies the garden illustrations. Prebuilt artwork ships with the app. The handwriting models, inference code and word list come from [millirec 0.2.0](https://github.com/triplelog/millirec) by Robert Wilcox (MIT). The build embeds third-party notices, including the [DM Sans licence](src/assets/OFL.txt). This repository has no project-wide licence file.
+
+<details>
+<summary>Regenerate the garden artwork</summary>
+
+The script targets Blender 4.3 with Cycles and writes renders to `/tmp/`. From the repository root on Linux, render the island and export the scene geometry with these commands.
+
+```sh
+blender -b -P art/garden.py \
+  -- island 1480
+blender -b -P art/garden.py \
+  -- map 1
+```
+
+Convert `/tmp/island.png` to WebP before replacing [island.webp](src/garden/island.webp). Other render names include `pick`, `basket`, `compare`, `bloom` and `pip`. The map command overwrites [map.json](src/garden/map.json).
+
+</details>
