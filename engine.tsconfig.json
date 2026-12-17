@@ -13,7 +13,7 @@
     "resolveJsonModule": true
   },
   "include": [
-    "engine/*.ts",
+    "engine/**/*.ts",
     "src/store.ts",
     "data/deck.json"
   ]
