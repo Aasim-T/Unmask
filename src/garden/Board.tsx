@@ -9,7 +9,9 @@ export function Board({
   still,
   wide,
   guide,
+  token,
 }: {
+  token?: 'flower' | 'star' | 'dot' | undefined
   guide: boolean
   turn: Turn
   choose: (value: number) => void
@@ -31,7 +33,7 @@ export function Board({
       data-prop={n}
       data-tilt={inBox ? -0.45 : ((n % 3) - 1) * 0.23}
     >
-      {plain ? '●' : ''}
+      {plain ? token === 'flower' ? '✿' : token === 'star' ? '★' : '●' : ''}
     </i>
   )
   function tray(list: number[]) {
@@ -57,7 +59,7 @@ export function Board({
                 key={n}
                 className="plot"
                 data-g={'plot' + n}
-                aria-label={(picked ? 'Return' : 'Pick') + ' carrot ' + (n + 1)}
+                aria-label={(picked ? 'Return' : 'Pick') + ' ' + (token ?? 'carrot') + ' ' + (n + 1)}
                 aria-pressed={picked}
                 onClick={() => choose(n)}
               >

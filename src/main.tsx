@@ -62,9 +62,15 @@ function useOffline() {
 import { Garden } from './garden/Garden'
 import { useScanning } from './garden/support'
 import './garden/garden.css'
+import { Investigation } from './investigation/Investigation'
 function App() {
   const [dots, show] = useState(false)
+  const [investigating, setInvestigating] = useState(
+    () => location.hash === '#investigate' || document.documentElement.hasAttribute('data-investigation'),
+  )
   const offline = useOffline()
+  if (investigating)
+    return <Investigation offline={offline} exit={() => setInvestigating(false)} />
   if (dots)
     return (
       <Comparison

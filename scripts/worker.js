@@ -21,7 +21,10 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request
   if (req.method !== 'GET') return
-  const key = req.url === self.registration.scope ? manifest[0] : req.url
+  // A fragment chooses the local entry screen. Only the public shell is cached.
+  const url = new URL(req.url)
+  url.hash = ''
+  const key = url.href === self.registration.scope ? manifest[0] : url.href
   if (!manifest.includes(key)) return
   event.respondWith(
     caches.open(current).then(async (cache) => (await cache.match(key)) ?? fetch(req)),

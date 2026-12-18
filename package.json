@@ -1,6 +1,6 @@
 {
   "name": "unmask",
-  "version": "1.3.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,7 +9,8 @@
     "build": "node scripts/pen.mjs && tsc --noEmit && vite build --outDir site && node scripts/offline.mjs && node scripts/verify-site.mjs",
     "preview": "vite preview --outDir site --host 127.0.0.1 --port 4173 --strictPort",
     "browser": "node tests/browser.mjs",
-    "audit": "node tests/garden.mjs && node tests/visual-cues.mjs && node tests/access.mjs && node tests/reflow.mjs",
+    "benchmark": "tsc -p engine.tsconfig.json && node scripts/benchmark.mjs",
+    "audit": "node tests/garden.mjs && node tests/visual-cues.mjs && node tests/access.mjs && node tests/reflow.mjs && node tests/investigation.mjs",
     "check": "npm test && npm run build && npm run browser && npm run audit"
   },
   "dependencies": {

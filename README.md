@@ -10,6 +10,16 @@
 
 **Unmask** lets children practise maths and writing offline. A learner can swap carrots for dots halfway through a problem, keep every move and decide whether to show a teacher the result on the same device.
 
+## Unmask 2.0 investigations
+
+Open the optional teacher workspace from a **fresh tab** at `/#investigate` on your local server. With the default Vite port, use [local investigations](http://127.0.0.1:5173/#investigate). For offline use, build once and open `Unmask-Investigation.html`. The original `Unmask.html` still starts in Pip’s Garden.
+
+- Choose **Investigate visual shortcuts** and generate a counterexample. Watch the same two positions predict the wrong group after the dots move.
+- Choose **Compare groups** to try matched spacing, optional changes to the view or controls, confirmation and new quantities. A learner can decline any extra round.
+- Choose **Share fairly** or **Count objects** to replay moves and try the same idea with different objects. At the end, choose settings or decide later, then open the printable review on this device.
+
+Settings files contain a version and seven display or control choices. Answers and writing stay out. Previous scores appear only if you explicitly keep a summary in the same tab. Clear the session before another learner starts. The [evidence rules](docs/plans/EVIDENCE_RULES.md) describe what the report can support. See [verification results](docs/progress/PROGRESS.md) for the synthetic benchmark and its limits.
+
 ## Share six carrots
 
 [Open the garden](https://unmask-accesshack.aasim10201.chatgpt.site/) and choose **Share fairly**. Use the default starting amount of six.
@@ -129,7 +139,7 @@ flowchart TD
 
 ## Verification
 
-After `npm ci`, install Chromium once and run the complete suite. Keep port `4173` free for the test server.
+After `npm ci`, install Chromium once and run the complete suite. Keep ports `4173` and `4176` free for the test servers.
 
 ```sh
 npx playwright install chromium
@@ -143,7 +153,8 @@ On a fresh Ubuntu 24.04 runner, use `npx playwright install --with-deps chromium
 | `npm test` | [Unit tests](test/) for sessions, scoring, switch input, typed words and handwriting |
 | `npm run build` | TypeScript, Vite, [offline file list, cache version and size budget](scripts/verify-site.mjs) |
 | `npm run browser` | [Chromium journeys](tests/browser.mjs), offline reload, learner storage and axe-core checks |
-| `npm run audit` | [Garden activities](tests/garden.mjs), [visual cues](tests/visual-cues.mjs), [keyboard and touch](tests/access.mjs) and [narrow screens](tests/reflow.mjs) |
+| `npm run benchmark` | [Four approaches](scripts/benchmark.mjs) on identical schedules, visual shortcuts, generation time and uniform guessing |
+| `npm run audit` | [Garden activities](tests/garden.mjs), [visual cues](tests/visual-cues.mjs), [keyboard and touch](tests/access.mjs), [narrow screens](tests/reflow.mjs) and [2.0 investigations](tests/investigation.mjs) |
 
 Build first if running the browser or audit commands separately. Physical switches, screen-reader speech, print output and classroom use still need hands-on testing.
 

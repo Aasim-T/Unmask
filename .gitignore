@@ -2,6 +2,7 @@ node_modules/
 dist/
 site/
 Unmask.html
+Unmask-Investigation.html
 shots/
 
 .env
